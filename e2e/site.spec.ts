@@ -217,3 +217,12 @@ test('lazily loaded pages open directly without router warnings and move focus t
     await expect(page.locator('#main-content')).toBeFocused();
     expect(messages).toEqual([]);
 });
+
+test('the position page explains why the VDB matters to the club and links to the association',async({page})=>{
+    await page.goto('/position');
+    await expect(page.locator('main h1')).toHaveText('Unsere Haltung zum Waffenrecht');
+    await expect(page.getByRole('heading',{level:2,name:'Warum der VDB für uns wichtig ist'})).toBeVisible();
+    const link=page.getByRole('link',{name:'Zur Website des VDB'});
+    await expect(link).toHaveAttribute('href','https://www.vdb-waffen.de/');
+    await expect(link).toHaveAttribute('rel','noopener noreferrer');
+});

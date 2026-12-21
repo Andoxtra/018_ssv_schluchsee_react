@@ -226,4 +226,4 @@ approval have been invented.
 - [ ] Select the server/domain, configure production credentials and backups, and validate HTTPS/direct route access on that host.
 - [x] Split the main bundle: content pages load on demand, so the entry chunk dropped from 1,090 kB to 415 kB (139 kB gzipped) and the Vite size warning is gone.
 - [ ] Approve the Datenschutz paragraph "Darstellung (hell/dunkel)" about storing the display-mode choice in the browser's localStorage (draft, awaiting legal approval).
-- [ ] Approve the "Unsere Haltung" support-statement wording on the `/position` page (currently a marked placeholder).
+- [ ] Approve the rewritten "Unsere Haltung" text on the `/position` page (why the VDB matters to the club: proof of need, dealings with authorities, local gunsmiths and dealers; the club is not a VDB member).

@@ -30,7 +30,7 @@ export const routeMeta: Record<string, PageMeta> = {
     [webPaths.shootingLocation]: {title: t("Training & Schießstände"), description: "Trainingszeiten und Ausstattung der Schießstände des SSV Schluchsee."},
     [webPaths.youthSite]: {title: t("Jugendabteilung"), description: "Nachwuchsförderung und Jugendtraining im SSV Schluchsee."},
     [webPaths.danielKhanLeonhard]: {title: t("Daniel Khan-Leonhard"), description: "Olympiateilnehmer und Ehrenmitglied des SSV Schluchsee – Stationen einer außergewöhnlichen sportlichen Karriere."},
-    [webPaths.positionSite]: {title: t("Unsere Haltung zum Waffenrecht"), description: "Die Haltung des SSV Schluchsee zu einem praxistauglichen Waffenrecht und zur Unterstützung des VDB."},
+    [webPaths.positionSite]: {title: t("Unsere Haltung zum Waffenrecht"), description: "Warum der VDB für den SSV Schluchsee wichtig ist: Bedürfnisnachweis, Behördenwege und der Fachhandel vor Ort."},
 };
 
 export const staticMeta = (path: string): PageMeta | undefined => routeMeta[path];
