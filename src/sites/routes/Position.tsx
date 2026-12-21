@@ -55,10 +55,11 @@ const Position = (): ReactNode => {
             <MediumBox>
                 <Heading level={2}>Sicherheit gehört dazu</Heading>
                 <p>
-                    Ein einfacheres Waffenrecht heißt für uns nicht weniger Verantwortung. Der sichere
-                    Umgang mit Waffen ist die Grundlage für jedes Training bei uns. Auch der VDB tritt
-                    für einen verantwortungsvollen Umgang ein und wendet sich gegen jeden Missbrauch
-                    von Waffen.
+                    Ein einfacheres Waffenrecht heißt für uns nicht weniger Verantwortung. Bei jedem
+                    Training ist eine ausgebildete Standaufsicht anwesend, die auf die Einhaltung der
+                    Schießstandordnung achtet. Neue Mitglieder und Gäste erhalten vor dem ersten Schuss
+                    eine Sicherheitseinweisung. Auch der VDB tritt für einen verantwortungsvollen Umgang
+                    mit Waffen ein und wendet sich gegen jeden Missbrauch.
                 </p>
             </MediumBox>
 
