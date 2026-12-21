@@ -4,6 +4,7 @@ import BigBox from "../../components/boxes/BigBox.tsx";
 import MediumBox from "../../components/boxes/MediumBox.tsx";
 import Heading from "../../components/texts/Heading.tsx";
 import ArrowLink from "../../components/links/ArrowLink.tsx";
+import webPaths from "../../config/webPaths.ts";
 
 const vdbUrl = "https://www.vdb-waffen.de/";
 
@@ -11,11 +12,12 @@ const Position = (): ReactNode => {
     return (
         <div className="page-stack">
             <BigBox>
-                <Heading level={1}>Unsere Haltung zum Waffenrecht</Heading>
+                <Heading level={1}>Warum wir den VDB unterstützen</Heading>
                 <p>
                     Als Schießsportverein sind wir auf ein Waffenrecht angewiesen, das im Alltag
-                    funktioniert. Deshalb unterstützen wir die Arbeit des Verbands Deutscher
-                    Büchsenmacher und Waffenfachhändler (VDB).
+                    funktioniert. Dafür setzt sich der Verband Deutscher Büchsenmacher und
+                    Waffenfachhändler (VDB) ein. Wir sind nicht Mitglied im VDB, teilen aber seine
+                    Anliegen und Ziele.
                 </p>
             </BigBox>
 
@@ -30,6 +32,7 @@ const Position = (): ReactNode => {
                     muss, legt das Waffengesetz fest. Jede Änderung daran betrifft unsere Mitglieder
                     und den Verein, der das Training bestätigt, unmittelbar.
                 </p>
+                <p><ArrowLink to={webPaths.lawSite}>Gesetzestexte zum Waffenrecht, darunter § 14 WaffG</ArrowLink></p>
 
                 <Heading level={3}>Anträge, Auflagen und Behörden</Heading>
                 <p>
@@ -65,7 +68,7 @@ const Position = (): ReactNode => {
                     Der VDB hat seine Vorschläge für ein neues Waffengesetz in 25 Forderungen
                     zusammengefasst. Sie stehen vollständig auf der Website des Verbands.
                 </p>
-                <ArrowLink href={vdbUrl} target="_blank" rel="noopener noreferrer">Zur Website des VDB</ArrowLink>
+                <ArrowLink href={vdbUrl} target="_blank">Zur Website des VDB</ArrowLink>
             </MediumBox>
         </div>
     );

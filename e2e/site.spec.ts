@@ -220,9 +220,21 @@ test('lazily loaded pages open directly without router warnings and move focus t
 
 test('the position page explains why the VDB matters to the club and links to the association',async({page})=>{
     await page.goto('/position');
-    await expect(page.locator('main h1')).toHaveText('Unsere Haltung zum Waffenrecht');
+    await expect(page.locator('main h1')).toHaveText('Warum wir den VDB unterstützen');
+    await expect(page.getByText('Wir sind nicht Mitglied im VDB')).toBeVisible();
+    await expect(page.getByRole('link',{name:/§ 14 WaffG/})).toHaveAttribute('href','/gesetz');
     await expect(page.getByRole('heading',{level:2,name:'Warum der VDB für uns wichtig ist'})).toBeVisible();
     const link=page.getByRole('link',{name:'Zur Website des VDB'});
     await expect(link).toHaveAttribute('href','https://www.vdb-waffen.de/');
     await expect(link).toHaveAttribute('rel','noopener noreferrer');
+});
+
+test('links that open a new tab announce it to screen readers',async({page})=>{
+    for(const path of ['/position','/gesetz','/download','/links','/impressum','/kontakt','/standort']) {
+        await page.goto(path);
+        await expect(page.locator('main h1')).toBeVisible();
+        const links=page.locator('a[target="_blank"]');
+        expect(await links.count(),`no new-tab links at ${path}`).toBeGreaterThan(0);
+        for(const link of await links.all()) await expect(link).toHaveAccessibleName(/\(öffnet in neuem Tab\)$/);
+    }
 });
