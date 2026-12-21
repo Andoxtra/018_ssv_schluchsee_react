@@ -40,12 +40,12 @@ const Position = (): ReactNode => {
                     praktisch umsetzbar ist und unnötige Bürokratie vermeidet.
                 </p>
 
-                <Heading level={3}>Büchsenmacher und Fachhandel vor Ort</Heading>
+                <Heading level={3}>Büchsenmacher und Fachhandel</Heading>
                 <p>
-                    Unsere Mitglieder kaufen Waffen und Munition im Fachhandel und lassen ihre
-                    Sportgeräte vom Büchsenmacher warten und reparieren. Ohne diese Betriebe kann ein
-                    Verein wie unserer nicht arbeiten. Der VDB ist ihr Verband und vertritt sie
-                    gegenüber Politik und Verwaltung.
+                    Ob beim Kauf einer Sportwaffe, beim Kauf von Munition oder bei Wartung und
+                    Reparatur: Sportschützen sind auf den Fachhandel und den Büchsenmacher angewiesen.
+                    Dort bekommen sie nicht nur die Ware, sondern auch fachkundige Beratung. Der VDB
+                    ist der Verband dieser Betriebe und vertritt sie gegenüber Politik und Verwaltung.
                 </p>
             </MediumBox>
 
