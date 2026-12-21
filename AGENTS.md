@@ -26,8 +26,9 @@ German-language club website (SSV Schluchsee e. V.) with two parts:
 - **Frontend** — React 19, TypeScript, Vite, Ant Design 6, React Router 7.
 - **Backend** — Node 24 (`server/`, TypeScript run natively via Node type
   stripping), SQLite via the built-in `node:sqlite` module, session cookie
-  authentication, image uploads, contact inbox. No third-party backend runtime
-  packages.
+  authentication, image uploads, contact inbox. The only third-party backend
+  runtime package is `nodemailer` (`server/lib/mail.ts`), used for the optional
+  contact-form email notification when SMTP is configured.
 
 `/admin` is a real admin center: articles, drafts, review notes, event dates,
 image uploads, and the private contact inbox. Do not describe the site as a

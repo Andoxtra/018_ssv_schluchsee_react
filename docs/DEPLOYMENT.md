@@ -3,7 +3,8 @@
 The application now requires its Node backend. Hosting only the Vite build will
 not provide news, publishing, uploads, or contact submissions. Use Node 24.13 or
 newer; this version's built-in SQLite module emits an experimental-feature warning.
-No third-party backend runtime packages are required.
+The only third-party backend runtime package is `nodemailer`, used for the
+optional contact-form email notification (see below).
 
 ## Local development
 
