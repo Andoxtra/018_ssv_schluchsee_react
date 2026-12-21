@@ -249,11 +249,21 @@ test('the privacy page names the actual hosting and email providers',async({page
     await expect(page.getByText('Vercel')).toHaveCount(0);
 });
 
+test('the home page promotes renting and shooting events and leads to the rental page',async({page})=>{
+    await page.goto('/');
+    const teaser=page.locator('.feature-box');
+    await expect(teaser.getByRole('heading',{level:2})).toHaveText('Schützenhaus mieten oder Schießevent buchen');
+    await expect(teaser).toContainText('ab 8,00 € pro Person');
+    await teaser.getByRole('link',{name:'Preise & Anfrage'}).click();
+    await expect(page).toHaveURL('/vermietung');
+});
+
 test('the rental page lists room prices and shooting events and leads to an enquiry',async({page})=>{
     await page.goto('/');
     await page.getByRole('navigation',{name:'Hauptnavigation'}).getByText('Verein & mehr').click();
     await page.getByRole('link',{name:'Vermietung & Schießevents'}).first().click();
     await expect(page).toHaveURL('/vermietung');
+    await expect(page.getByRole('img',{name:/Der Saloon mit Grillplatz \(Bild folgt\)/})).toBeVisible();
     await expect(page.locator('main h1')).toHaveText('Vermietung & Schießevents');
     const saloon=page.getByRole('region',{name:'Anbau (Saloon) mit Grillplatz und WC'});
     await expect(saloon).toContainText('150,00 € zzgl. MwSt., mit Pate');

@@ -1,5 +1,5 @@
 import {describe, expect, test} from "vitest";
-import {rentalOffers, shootingEvents} from "../../src/data/clubData.ts";
+import {rentalOffers, shootingEventMaxParticipants, shootingEventMinPrice, shootingEvents} from "../../src/data/clubData.ts";
 import {formatDeposit, formatEuro, formatParticipants, formatRentalPrice} from "../../src/logic/pricing/formatPrice.ts";
 
 // Intl puts a non-breaking space before the euro sign.
@@ -48,5 +48,14 @@ describe("rental and shooting-event data", () => {
                 if (index > 0) expect(tier.from, event.discipline).toBe(event.tiers[index - 1].to + 1);
             });
         }
+    });
+
+    test("derives the home-page teaser values from the event tiers", () => {
+        expect(shootingEventMinPrice).toBe(8);
+        expect(shootingEventMaxParticipants).toBe(50);
+    });
+
+    test("every rental offer describes its picture", () => {
+        for (const offer of rentalOffers) expect(offer.image.alt.length, offer.title).toBeGreaterThan(0);
     });
 });

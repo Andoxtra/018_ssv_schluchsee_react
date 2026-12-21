@@ -387,6 +387,9 @@ h4.site-heading, h5.site-heading, h6.site-heading { font-size: 1rem; }
 .arrow-link-icon { display: inline-block; margin-left: 0.35em; vertical-align: -0.12em; white-space: nowrap; }
 .arrow-link-icon svg { display: inline-block; transition: transform 180ms var(--ease-out); }
 .arrow-link:hover .arrow-link-icon svg { transform: translateX(3px); }
+.media-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 16px; }
+@media (min-width: 768px) { .media-grid { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); } .feature-box .media-grid { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; margin-bottom: 0; } }
+.feature-box { border-top: 4px solid var(--color-secondary); }
 .range-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 16px; }
 .range-card { margin: 0; }.range-card figcaption { padding-top: 8px; }
 .range-name { font-weight: 600; color: var(--color-text); }.range-meta { color: var(--color-text-secondary); font-size: 0.875rem; }

@@ -40,18 +40,24 @@ export type RentalPrice = {
     deposit?: {amount: number; vat?: "zzgl."};
     withHost?: boolean;
 };
-export const rentalOffers: {title: string; prices: RentalPrice[]}[] = [
-    {title: "Schützenhaus", prices: [
+// `image.src` stays empty until the club supplies a photo; the page then shows a placeholder.
+export type ClubImage = {alt: string; src?: string};
+export const rentalImages = {
+    hero: {alt: "Das Schützenhaus des SSV Schluchsee am Faulenfürster Eck"} as ClubImage,
+    shootingEvent: {alt: "Eine Gruppe beim Schießevent am Kleinkaliberstand"} as ClubImage,
+};
+export const rentalOffers: {title: string; image: ClubImage; prices: RentalPrice[]}[] = [
+    {title: "Schützenhaus", image: {alt: "Der Gastraum im Schützenhaus"}, prices: [
         {group: "Privatpersonen, Firmen und Hotels", amount: 150, vat: "zzgl.", withHost: true},
         {group: "Vereine", withHost: true},
         {group: "Vereinsmitglieder", amount: 70, vat: "inkl."},
     ]},
-    {title: "Anbau (Saloon) mit Grillplatz und WC", prices: [
+    {title: "Anbau (Saloon) mit Grillplatz und WC", image: {alt: "Der Saloon mit Grillplatz"}, prices: [
         {group: "Privatpersonen, Firmen und Hotels", amount: 150, vat: "zzgl.", deposit: {amount: 250}, withHost: true},
         {group: "Vereine", withHost: true},
         {group: "Vereinsmitglieder", amount: 70, vat: "inkl."},
     ]},
-    {title: "Schützenhaus mit Anbau (Saloon) komplett", prices: [
+    {title: "Schützenhaus mit Anbau (Saloon) komplett", image: {alt: "Schützenhaus und Saloon von außen"}, prices: [
         {group: "Privatpersonen, Vereine, Firmen und Hotels", amount: 250, vat: "zzgl.", deposit: {amount: 500, vat: "zzgl."}, withHost: true},
         {group: "Vereinsmitglieder", amount: 140, vat: "inkl."},
     ]},
@@ -74,6 +80,9 @@ export const shootingEvents: {discipline: string; tiers: ShootingEventTier[]}[] 
         {from: 1, to: 50, pricePerPerson: 8},
     ]},
 ];
+const allEventTiers = shootingEvents.flatMap(event => event.tiers);
+export const shootingEventMinPrice = Math.min(...allEventTiers.map(tier => tier.pricePerPerson));
+export const shootingEventMaxParticipants = Math.max(...allEventTiers.map(tier => tier.to));
 export const shootingEventIncludes = [
     "10 Schuss und 3 Probeschüsse pro Teilnehmer",
     "Waffen, Munition und Scheiben werden gestellt",
