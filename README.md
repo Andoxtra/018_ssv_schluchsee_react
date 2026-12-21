@@ -201,8 +201,9 @@ working-tree changes were preserved.
 
 Validation completed: build and lint passed, all 100 Vitest tests and 12 Chromium
 browser tests passed, and the Docker image built and passed a local startup smoke
-test. Compose configuration validation also passed. The existing bundle-size
-warning and Node SQLite experimental-feature notice remain nonblocking.
+test. Compose configuration validation also passed. The Node SQLite
+experimental-feature notice remains nonblocking; the former bundle-size warning
+was resolved by loading content pages on demand.
 
 - [x] Build and lint the application.
 - [x] Add meaningful tests beyond the original placeholder: news import, Markdown safety/table rendering, event boundaries, authentication, persistence, draft visibility, stale updates, uploads and private contact messages.
@@ -223,6 +224,6 @@ approval have been invented.
 - [ ] Assign responsibility for checking the administrator inbox and answering messages; supply the SMTP credentials to enable the contact-form email notification.
 - [ ] Approve the updated privacy wording that the club is notified by email about contact submissions (currently edited, awaiting approval).
 - [ ] Select the server/domain, configure production credentials and backups, and validate HTTPS/direct route access on that host.
-- [ ] Consider further route splitting if the remaining Vite bundle-size warning becomes a performance concern. The admin editor and component showcase already load separately.
+- [x] Split the main bundle: content pages load on demand, so the entry chunk dropped from 1,090 kB to 415 kB (139 kB gzipped) and the Vite size warning is gone.
 - [ ] Approve the Datenschutz paragraph "Darstellung (hell/dunkel)" about storing the display-mode choice in the browser's localStorage (draft, awaiting legal approval).
 - [ ] Approve the "Unsere Haltung" support-statement wording on the `/position` page (currently a marked placeholder).

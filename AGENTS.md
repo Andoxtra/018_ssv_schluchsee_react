@@ -182,7 +182,11 @@ Full guide, including costs and alternatives: [docs/MODELS.md](docs/MODELS.md).
 - `src/sites/Router.tsx` registers routes and composes header, body, and footer.
   Page components live in `src/sites/routes/`; URL constants live in
   `src/config/webPaths.ts`. Keep route registration and links consistent.
-  `/admin` and `/testing` are lazy-loaded; `/testing` exists only in dev or
+  Every page except the home page and the 404 page is lazy-loaded: content
+  pages through React Router's `lazy` route property (via the `page()` helper,
+  with a `hydrateFallbackElement` shell for direct visits), `/admin` and
+  `/testing` through `React.lazy`. Register new pages the same way so the entry
+  chunk stays under Vite's 500 kB warning. `/testing` exists only in dev or
   when `VITE_ENABLE_SHOWCASE=true`.
 - `src/components/` contains reusable controls and presentation components.
   `src/elements/` contains larger sections, including the page shell and news views.

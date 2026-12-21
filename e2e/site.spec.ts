@@ -203,3 +203,17 @@ test('header and footer links show a growing underline and colour change on hove
     await page.goto('/kontakt');
     expect(await bar(page.locator('.desktop-nav').getByRole('link',{name:'Kontakt',exact:true}))).toBe('matrix(1, 0, 0, 1, 0, 0)');
 });
+
+test('lazily loaded pages open directly without router warnings and move focus to the content after in-app navigation',async({page})=>{
+    await page.setViewportSize({width:1440,height:900});
+    const messages:string[]=[];
+    page.on('pageerror',error=>messages.push(error.message));
+    page.on('console',message=>{if(['error','warning'].includes(message.type()))messages.push(message.text());});
+    await page.goto('/faq');
+    await expect(page.locator('main h1')).toHaveText('Mitglied werden & häufige Fragen');
+    await page.getByRole('contentinfo').getByRole('link',{name:'Impressum',exact:true}).click();
+    await expect(page).toHaveURL('/impressum');
+    await expect(page.locator('main h1')).toHaveText('Impressum');
+    await expect(page.locator('#main-content')).toBeFocused();
+    expect(messages).toEqual([]);
+});
