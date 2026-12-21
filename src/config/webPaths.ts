@@ -21,6 +21,7 @@ const webPaths = {
     youthSite: "/jugend",
     danielKhanLeonhard: "/daniel-khan-leonhard",
     positionSite: "/position",
+    rentalSite: "/vermietung",
 };
 
 export default webPaths;

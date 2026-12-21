@@ -9,6 +9,7 @@ export const moreNavigation = [
     {path: webPaths.homeSite, label: "Startseite"},
     {path: webPaths.locationSite, label: "Anfahrt"},
     {path: webPaths.faqSite, label: "Mitglied werden & FAQ"},
+    {path: webPaths.rentalSite, label: "Vermietung & Schießevents"},
     {path: webPaths.youthSite, label: "Jugend"},
     {path: webPaths.aboutSite, label: "Vereinsgeschichte"},
     {path: webPaths.achievements, label: "Erfolge"},

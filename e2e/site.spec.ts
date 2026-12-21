@@ -7,7 +7,7 @@ for(const colorScheme of ['light','dark'] as const) for(const width of [320,375,
         const errors:string[]=[];
         page.on('pageerror',error=>errors.push(error.message));
         page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
-        for(const path of ['/','/about','/daniel-khan-leonhard','/schiessstaende','/standort','/kontakt','/kontaktformular','/faq','/jugend','/veranstaltungen','/neuigkeiten','/neuigkeiten/168','/erfolge','/standrekorde','/download','/links','/gesetz','/position','/impressum','/datenschutz','/terms','/admin']) {
+        for(const path of ['/','/about','/daniel-khan-leonhard','/schiessstaende','/standort','/kontakt','/kontaktformular','/faq','/jugend','/veranstaltungen','/neuigkeiten','/neuigkeiten/168','/erfolge','/standrekorde','/download','/links','/gesetz','/position','/vermietung','/impressum','/datenschutz','/terms','/admin']) {
             await page.goto(path);
             await expect(page.locator('main h1')).toBeVisible();
             const overflow=await page.evaluate(()=>document.documentElement.scrollWidth > window.innerWidth);
@@ -247,4 +247,19 @@ test('the privacy page names the actual hosting and email providers',async({page
     await expect(hosting.getByRole('link',{name:/Datenschutzerklärung von Host-Unlimited/})).toHaveAttribute('href','https://host-unlimited.de/datenschutz');
     await expect(hosting.getByRole('link',{name:/Datenschutzerklärung von Webspace-Verkauf/})).toHaveAttribute('href','https://www.webspace-verkauf.de/datenschutz/');
     await expect(page.getByText('Vercel')).toHaveCount(0);
+});
+
+test('the rental page lists room prices and shooting events and leads to an enquiry',async({page})=>{
+    await page.goto('/');
+    await page.getByRole('navigation',{name:'Hauptnavigation'}).getByText('Verein & mehr').click();
+    await page.getByRole('link',{name:'Vermietung & Schießevents'}).first().click();
+    await expect(page).toHaveURL('/vermietung');
+    await expect(page.locator('main h1')).toHaveText('Vermietung & Schießevents');
+    const saloon=page.getByRole('region',{name:'Anbau (Saloon) mit Grillplatz und WC'});
+    await expect(saloon).toContainText('150,00 € zzgl. MwSt., mit Pate');
+    await expect(saloon).toContainText('zuzüglich Kaution 250,00 €');
+    await expect(page.getByRole('region',{name:'Schießen mit Kleinkaliber'})).toContainText('11–20 Teilnehmer');
+    await expect(page.getByText('wolf.faller')).toHaveCount(0);
+    await page.getByRole('link',{name:'Anfrage über das Kontaktformular senden'}).click();
+    await expect(page).toHaveURL('/kontaktformular');
 });

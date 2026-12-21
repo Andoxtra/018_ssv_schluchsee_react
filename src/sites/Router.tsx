@@ -55,6 +55,7 @@ const router = createBrowserRouter(createRoutesFromElements(<Route element={<Lay
     <Route path={webPaths.youthSite} lazy={page(() => import("./routes/Youth.tsx"))}/>
     <Route path={webPaths.danielKhanLeonhard} lazy={page(() => import("./routes/DanielKhanLeonhard.tsx"))}/>
     <Route path={webPaths.positionSite} lazy={page(() => import("./routes/Position.tsx"))}/>
+    <Route path={webPaths.rentalSite} lazy={page(() => import("./routes/Rental.tsx"))}/>
 
 </Route>));
 const Router = (): ReactNode => <RouterProvider router={router}/>;

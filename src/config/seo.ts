@@ -30,6 +30,7 @@ export const routeMeta: Record<string, PageMeta> = {
     [webPaths.shootingLocation]: {title: t("Training & Schießstände"), description: "Trainingszeiten und Ausstattung der Schießstände des SSV Schluchsee."},
     [webPaths.youthSite]: {title: t("Jugendabteilung"), description: "Nachwuchsförderung und Jugendtraining im SSV Schluchsee."},
     [webPaths.danielKhanLeonhard]: {title: t("Daniel Khan-Leonhard"), description: "Olympiateilnehmer und Ehrenmitglied des SSV Schluchsee – Stationen einer außergewöhnlichen sportlichen Karriere."},
+    [webPaths.rentalSite]: {title: t("Vermietung & Schießevents"), description: "Schützenhaus und Saloon mit Grillplatz mieten oder ein Schießevent mit Kleinkaliber und Luftgewehr für Gruppen buchen: Richtwerte und Anfrage."},
     [webPaths.positionSite]: {title: t("Warum wir den VDB unterstützen"), description: "Warum der VDB für den SSV Schluchsee wichtig ist: Bedürfnisnachweis, Behördenwege, Büchsenmacher und Fachhandel."},
 };
 

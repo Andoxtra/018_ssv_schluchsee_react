@@ -50,7 +50,7 @@ These are pointers, not a reading list — jump to the part you need with
 4. `src/style/` — React style objects and the Ant Design theme; `src/config/colorConfig.ts` — shared colors; `src/index.css` — global CSS.
 5. `server/` — the TypeScript backend: `app.ts` (composition), `routes/*` (handlers),
    `lib/` (db, http, validation, auth, static), `router.ts`, `config.ts`, `types.ts`.
-6. `src/data/clubData.ts` — shared club facts (address, training times, ranges, documents).
+6. `src/data/clubData.ts` — shared club facts (address, training times, ranges, documents, rental and shooting-event prices).
 
 ## Commands
 
@@ -241,7 +241,7 @@ absent) matching `SITE_ORIGIN`; otherwise the server answers `403`.
 - `src/data/newsData.ts` is the seed loader and type adapter, not a second copy
   of the article bodies.
 - `src/data/clubData.ts` is the single source for the address, training times,
-  range descriptions, and document references. Do not repeat those values in
+  range descriptions, document references, and rental/shooting-event prices. Do not repeat those values in
   page components.
 - `info/` is imported reference material, not live page content. `schemas/newsItem.json`
   documents the news data format; check the runtime `Article` type first.

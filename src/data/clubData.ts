@@ -29,3 +29,55 @@ export const trainingTimes = [
     {label: "Schießbetrieb", day: "Sonntag", time: "10:00–12:00 Uhr"},
     {label: "Jugendtraining", day: "Freitag", time: "19:00–20:00 Uhr"},
 ];
+
+// Guide prices from the notices in the Schützenhaus ("Richtwerte für Mietanfragen" and
+// "Richtwerte für Anfragen Schießevents"). Amounts are in euros; a missing amount means
+// "auf Anfrage". `withHost`: a club member ("Pate") must be present during the rental.
+export type RentalPrice = {
+    group: string;
+    amount?: number;
+    vat?: "zzgl." | "inkl.";
+    deposit?: {amount: number; vat?: "zzgl."};
+    withHost?: boolean;
+};
+export const rentalOffers: {title: string; prices: RentalPrice[]}[] = [
+    {title: "Schützenhaus", prices: [
+        {group: "Privatpersonen, Firmen und Hotels", amount: 150, vat: "zzgl.", withHost: true},
+        {group: "Vereine", withHost: true},
+        {group: "Vereinsmitglieder", amount: 70, vat: "inkl."},
+    ]},
+    {title: "Anbau (Saloon) mit Grillplatz und WC", prices: [
+        {group: "Privatpersonen, Firmen und Hotels", amount: 150, vat: "zzgl.", deposit: {amount: 250}, withHost: true},
+        {group: "Vereine", withHost: true},
+        {group: "Vereinsmitglieder", amount: 70, vat: "inkl."},
+    ]},
+    {title: "Schützenhaus mit Anbau (Saloon) komplett", prices: [
+        {group: "Privatpersonen, Vereine, Firmen und Hotels", amount: 250, vat: "zzgl.", deposit: {amount: 500, vat: "zzgl."}, withHost: true},
+        {group: "Vereinsmitglieder", amount: 140, vat: "inkl."},
+    ]},
+];
+export const rentalNotes = [
+    "Die Preise sind Richtwerte. Sie hängen unter anderem von der Personenzahl und der Dauer der Veranstaltung ab.",
+    "Auch eine stundenweise Vermietung ist möglich, zum Beispiel für Sitzungen oder Versammlungen.",
+    "Für jede Vermietung wird eine individuelle Vereinbarung getroffen.",
+];
+export const rentalHostNote = "„Mit Pate“ bedeutet: Während der Vermietung ist ein Vereinsmitglied als Pate anwesend und verantwortlich.";
+
+export type ShootingEventTier = {from: number; to: number; pricePerPerson: number};
+export const shootingEvents: {discipline: string; tiers: ShootingEventTier[]}[] = [
+    {discipline: "Schießen mit Kleinkaliber", tiers: [
+        {from: 1, to: 10, pricePerPerson: 12},
+        {from: 11, to: 20, pricePerPerson: 11},
+        {from: 21, to: 50, pricePerPerson: 10},
+    ]},
+    {discipline: "Schießen mit Luftgewehr", tiers: [
+        {from: 1, to: 50, pricePerPerson: 8},
+    ]},
+];
+export const shootingEventIncludes = [
+    "10 Schuss und 3 Probeschüsse pro Teilnehmer",
+    "Waffen, Munition und Scheiben werden gestellt",
+    "Auswertung der Ergebnisse",
+    "Kleine Siegerehrung",
+    "Alle Teilnehmer sind versichert",
+];

@@ -227,4 +227,5 @@ approval have been invented.
 - [ ] Conclude data processing agreements (AVV, Art. 28 DSGVO) with Host Unlimited (Bieber IT GmbH, server) and Webspace-Verkauf.de ISP e.K. (domain and email). The Datenschutz page does not mention an AVV until one exists.
 - [x] Split the main bundle: content pages load on demand, so the entry chunk dropped from 1,090 kB to 415 kB (139 kB gzipped) and the Vite size warning is gone.
 - [ ] Approve the Datenschutz paragraph "Darstellung (hell/dunkel)" about storing the display-mode choice in the browser's localStorage (draft, awaiting legal approval).
+- [ ] Confirm the `/vermietung` prices taken from the notices in the Schützenhaus (December 2026): whether the €500 deposit for the complete rental really carries VAT, whether the shooting-event prices include VAT, and the explanation of "mit Pate" (a club member present and responsible).
 - [ ] Approve the rewritten "Warum wir den VDB unterstützen" text on the `/position` page (why the VDB matters to the club: proof of need, dealings with authorities, local gunsmiths and dealers; the club is not a VDB member).
