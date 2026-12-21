@@ -34,10 +34,23 @@ unset ADMIN_PASSWORD
 
 Use at least 12 characters. Restart the backend after setup. Passwords are stored
 as salted scrypt hashes in `var/admin.json`. The setup command refuses to replace
-an existing account. To reset a forgotten password, run `npm run reset:admin` (or,
-in Docker, `docker compose run --rm -e ADMIN_PASSWORD=… app node server/reset-password.ts`);
-it keeps the username, writes a timestamped backup of `admin.json`, updates the
-password hash, and revokes all sessions.
+an existing account. To reset a forgotten password, run `npm run reset:admin`
+locally, or on the Docker server:
+
+```sh
+cd /opt/ssv
+read -rsp 'New admin password (>= 12 chars): ' ADMIN_PASSWORD; echo
+export ADMIN_PASSWORD
+docker compose run --rm -e ADMIN_PASSWORD app node server/reset-password.ts
+unset ADMIN_PASSWORD
+docker compose restart app
+```
+
+`read -s` keeps the password off the screen and out of the shell history. The reset
+keeps the username, writes a timestamped backup of `admin.json`, updates the
+password hash, and revokes all sessions. Restart the app afterwards (locally:
+`npm run server`); it loads the credentials only at startup, so the old password
+works until then.
 
 ## Content and messages
 
