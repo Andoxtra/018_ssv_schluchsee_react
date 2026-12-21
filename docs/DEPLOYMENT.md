@@ -105,9 +105,14 @@ Set `SITE_HOST=your-domain.example` in `.env`. `compose.yaml` fails fast if
 
 To enable the optional contact-form email notification, set `SMTP_HOST`,
 `SMTP_USER`, `SMTP_PASS`, and (optionally) `SMTP_PORT`/`SMTP_SECURE`/`MAIL_FROM`/
-`MAIL_TO` in `.env`. Mail is only sent when both `SMTP_HOST` and `SMTP_USER` are
-present; the club must supply the SMTP credentials for `mail.ssv-schluchsee.de`.
-A failed notification is logged and never loses the stored inbox message.
+`MAIL_TO` in `.env`. `compose.yaml` passes exactly these seven settings into the
+app container; other `.env` entries stay outside it. Put `SMTP_PASS` in single
+quotes (`SMTP_PASS='...'`) so Compose keeps characters such as `$` unchanged.
+Mail is only sent when both `SMTP_HOST` and `SMTP_USER` are present; the club
+must supply the SMTP credentials for `mail.ssv-schluchsee.de`. Notifications set
+the visitor's address as Reply-To, so answering one writes to the visitor. A
+failed notification is logged (`docker compose logs app`) and never loses the
+stored inbox message.
 
 ### 5. Build
 

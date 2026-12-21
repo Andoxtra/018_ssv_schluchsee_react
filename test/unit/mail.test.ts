@@ -48,6 +48,7 @@ describe("createMailer", () => {
             from: "info@ssv-schluchsee.de",
             to: "info@ssv-schluchsee.de",
             subject: "Neue Kontaktanfrage: Probetraining",
+            replyTo: {name: "Max Mustermann", address: "max@example.com"},
         });
     });
 });

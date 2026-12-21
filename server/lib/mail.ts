@@ -27,7 +27,8 @@ export const createMailer = (config: MailConfig | undefined): Mailer | undefined
     return {
         notify: async (message: Message) => {
             const {subject, text} = buildContactEmail(message);
-            await transport.sendMail({from: config.from, to: config.to, subject, text});
+            // Reply-To lets the club answer the visitor directly from the notification.
+            await transport.sendMail({from: config.from, to: config.to, replyTo: {name: message.name, address: message.email}, subject, text});
         },
     };
 };

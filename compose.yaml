@@ -7,6 +7,17 @@ services:
     environment:
       TRUST_PROXY: "1"
       SITE_ORIGIN: https://${SITE_HOST:?Set SITE_HOST to the public domain}
+      # Contact-form email notification. Compose only reads .env for substitution, so
+      # each setting is passed explicitly; an unset one arrives empty and means "off"
+      # or "default". The whole .env is not passed because its HOST=127.0.0.1 would
+      # make the app unreachable for Caddy.
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_TO: ${MAIL_TO:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
     volumes:
       - club-data:/app/var
     healthcheck:
