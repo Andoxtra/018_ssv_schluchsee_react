@@ -263,7 +263,6 @@ test('the rental page lists room prices and shooting events and leads to an enqu
     await page.getByRole('navigation',{name:'Hauptnavigation'}).getByText('Verein & mehr').click();
     await page.getByRole('link',{name:'Vermietung & Schießevents'}).first().click();
     await expect(page).toHaveURL('/vermietung');
-    await expect(page.getByRole('img',{name:/Der Saloon mit Grillplatz \(Bild folgt\)/})).toBeVisible();
     await expect(page.locator('main h1')).toHaveText('Vermietung & Schießevents');
     const saloon=page.getByRole('region',{name:'Anbau (Saloon) mit Grillplatz und WC'});
     await expect(saloon).toContainText('150,00 € zzgl. MwSt., mit Pate');
@@ -272,4 +271,22 @@ test('the rental page lists room prices and shooting events and leads to an enqu
     await expect(page.getByText('wolf.faller')).toHaveCount(0);
     await page.getByRole('link',{name:'Anfrage über das Kontaktformular senden'}).click();
     await expect(page).toHaveURL('/kontaktformular');
+});
+
+test('club photos load on the home, rental and Daniel Khan-Leonhard pages',async({page})=>{
+    const photos:[string,string][]=[
+        ['/','Der Saloon mit Grillplatz in der Abendsonne'],
+        ['/','Das Vereinsheim des SSV Schluchsee am Faulenfürster Eck'],
+        ['/vermietung','Abendstimmung am Saloon mit Grillplatz'],
+        ['/vermietung','Der Saloon mit Grillplatz'],
+        ['/vermietung','Schützenhaus und Saloon von außen'],
+        ['/daniel-khan-leonhard','Daniel Khan-Leonhard vor großformatigen Gemälden'],
+    ];
+    for(const [path,alt] of photos) {
+        await page.goto(path);
+        const image=page.locator(`main img[alt="${alt}"]`);
+        await image.scrollIntoViewIfNeeded();
+        await expect(image,`${alt} at ${path}`).toBeVisible();
+        expect(await image.evaluate((element: HTMLImageElement)=>element.complete && element.naturalWidth>0),`${alt} at ${path} loaded`).toBe(true);
+    }
 });

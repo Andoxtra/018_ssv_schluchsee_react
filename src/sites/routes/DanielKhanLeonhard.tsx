@@ -3,7 +3,7 @@ import type {ReactNode} from "react";
 import BigBox from "../../components/boxes/BigBox.tsx";
 import MediumBox from "../../components/boxes/MediumBox.tsx";
 import Heading from "../../components/texts/Heading.tsx";
-import ImagePlaceholder from "../../components/images/ImagePlaceholder.tsx";
+import ClubPhoto from "../../components/images/ClubPhoto.tsx";
 import colorConfig from "../../config/colorConfig.ts";
 
 const careerStations = [
@@ -48,8 +48,8 @@ const DanielKhanLeonhard = (): ReactNode => {
                 <Heading level={2}>
                     Jugendliche Jahre und Karrierebeginn
                 </Heading>
-                <div style={{maxWidth: 320, margin: "0 auto 20px"}}>
-                    <ImagePlaceholder alt="Porträt von Daniel Khan-Leonhard" aspectRatio="3 / 4"/>
+                <div style={{maxWidth: 480, margin: "0 auto 20px"}}>
+                    <ClubPhoto image={{alt: "Daniel Khan-Leonhard vor großformatigen Gemälden", photo: "danielKhanLeonhard"}} aspectRatio="5 / 4"/>
                 </div>
                 <div style={{ lineHeight: 1.8 }}>
                     <p style={{ marginBottom: 12 }}>

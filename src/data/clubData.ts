@@ -40,11 +40,16 @@ export type RentalPrice = {
     deposit?: {amount: number; vat?: "zzgl."};
     withHost?: boolean;
 };
-// `image.src` stays empty until the club supplies a photo; the page then shows a placeholder.
-export type ClubImage = {alt: string; src?: string};
-export const rentalImages = {
-    hero: {alt: "Das Schützenhaus des SSV Schluchsee am Faulenfürster Eck"} as ClubImage,
-    shootingEvent: {alt: "Eine Gruppe beim Schießevent am Kleinkaliberstand"} as ClubImage,
+// Photos are referenced by key; src/config/imagePaths.ts maps each key to its file.
+// This module stays free of image imports because the backend loads it in plain Node.
+// Without a `photo`, the page shows a placeholder.
+export type PhotoKey = "schuetzenhaus" | "saloon" | "saloonEveningSun" | "saloonEvening" | "danielKhanLeonhard";
+export type ClubImage = {alt: string; photo?: PhotoKey};
+export const clubhouseImage: ClubImage = {alt: "Das Vereinsheim des SSV Schluchsee am Faulenfürster Eck", photo: "schuetzenhaus"};
+export const rentalImages: Record<"hero" | "teaser" | "shootingEvent", ClubImage> = {
+    hero: {alt: "Abendstimmung am Saloon mit Grillplatz", photo: "saloonEvening"},
+    teaser: {alt: "Der Saloon mit Grillplatz in der Abendsonne", photo: "saloonEveningSun"},
+    shootingEvent: {alt: "Eine Gruppe beim Schießevent am Kleinkaliberstand"},
 };
 export const rentalOffers: {title: string; image: ClubImage; prices: RentalPrice[]}[] = [
     {title: "Schützenhaus", image: {alt: "Der Gastraum im Schützenhaus"}, prices: [
@@ -52,12 +57,12 @@ export const rentalOffers: {title: string; image: ClubImage; prices: RentalPrice
         {group: "Vereine", withHost: true},
         {group: "Vereinsmitglieder", amount: 70, vat: "inkl."},
     ]},
-    {title: "Anbau (Saloon) mit Grillplatz und WC", image: {alt: "Der Saloon mit Grillplatz"}, prices: [
+    {title: "Anbau (Saloon) mit Grillplatz und WC", image: {alt: "Der Saloon mit Grillplatz", photo: "saloon"}, prices: [
         {group: "Privatpersonen, Firmen und Hotels", amount: 150, vat: "zzgl.", deposit: {amount: 250}, withHost: true},
         {group: "Vereine", withHost: true},
         {group: "Vereinsmitglieder", amount: 70, vat: "inkl."},
     ]},
-    {title: "Schützenhaus mit Anbau (Saloon) komplett", image: {alt: "Schützenhaus und Saloon von außen"}, prices: [
+    {title: "Schützenhaus mit Anbau (Saloon) komplett", image: {alt: "Schützenhaus und Saloon von außen", photo: "schuetzenhaus"}, prices: [
         {group: "Privatpersonen, Vereine, Firmen und Hotels", amount: 250, vat: "zzgl.", deposit: {amount: 500, vat: "zzgl."}, withHost: true},
         {group: "Vereinsmitglieder", amount: 140, vat: "inkl."},
     ]},

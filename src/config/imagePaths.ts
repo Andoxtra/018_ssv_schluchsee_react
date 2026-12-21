@@ -1,5 +1,12 @@
 import ssvLogoFull from "../assets/ssv/logo/logo_full.png";
 import ssvLogoHalf from "../assets/ssv/logo/logo_half.png";
 import ssvLogoQuarter from "../assets/ssv/logo/logo_quarter.png";
+import schuetzenhaus from "../assets/ssv/photos/schuetzenhaus.jpg";
+import saloon from "../assets/ssv/photos/saloon.jpg";
+import saloonEveningSun from "../assets/ssv/photos/saloon-abendsonne.jpg";
+import saloonEvening from "../assets/ssv/photos/saloon-abend.jpg";
+import danielKhanLeonhard from "../assets/ssv/photos/daniel-khan-leonhard.jpg";
+import type {PhotoKey} from "../data/clubData.ts";
 const imagePaths = {ssvLogoFull, ssvLogoHalf, ssvLogoQuarter};
+export const photos: Record<PhotoKey, string> = {schuetzenhaus, saloon, saloonEveningSun, saloonEvening, danielKhanLeonhard};
 export default imagePaths;

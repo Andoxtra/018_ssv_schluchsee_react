@@ -4,7 +4,7 @@ import BigBox from "../../components/boxes/BigBox.tsx";
 import MediumBox from "../../components/boxes/MediumBox.tsx";
 import Heading from "../../components/texts/Heading.tsx";
 import ArrowLink from "../../components/links/ArrowLink.tsx";
-import ImagePlaceholder from "../../components/images/ImagePlaceholder.tsx";
+import ClubPhoto from "../../components/images/ClubPhoto.tsx";
 import webPaths from "../../config/webPaths.ts";
 import {club, rentalHostNote, rentalImages, rentalNotes, rentalOffers, shootingEventIncludes, shootingEvents} from "../../data/clubData.ts";
 import {formatDeposit, formatEuro, formatParticipants, formatRentalPrice} from "../../logic/pricing/formatPrice.ts";
@@ -21,7 +21,7 @@ const Rental = (): ReactNode => (
                         mit Kleinkaliber und Luftgewehr an.
                     </p>
                 </div>
-                <div className="hero-image"><ImagePlaceholder {...rentalImages.hero} aspectRatio="4 / 3"/></div>
+                <div className="hero-image"><ClubPhoto image={rentalImages.hero} aspectRatio="4 / 3"/></div>
             </div>
         </BigBox>
 
@@ -31,7 +31,7 @@ const Rental = (): ReactNode => (
                 <section key={offer.title} aria-label={offer.title}>
                     <Heading level={3}>{offer.title}</Heading>
                     <div className="media-grid">
-                        <ImagePlaceholder {...offer.image}/>
+                        <ClubPhoto image={offer.image}/>
                         <dl className="fact-list">
                             {offer.prices.map(price => (
                                 <div key={price.group}>
@@ -50,7 +50,7 @@ const Rental = (): ReactNode => (
         <MediumBox>
             <Heading level={2}>Schießevents für Gruppen</Heading>
             <div className="media-grid">
-                <ImagePlaceholder {...rentalImages.shootingEvent}/>
+                <ClubPhoto image={rentalImages.shootingEvent}/>
                 <div>
                     {shootingEvents.map(event => (
                         <section key={event.discipline} aria-label={event.discipline}>
