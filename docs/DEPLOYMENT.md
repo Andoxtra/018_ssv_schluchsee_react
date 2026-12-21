@@ -164,7 +164,16 @@ Backups are private: they contain messages and administrator credentials.
   data. Do not run `docker compose down -v` on a live site.
 - Keep `TRUST_PROXY=1`; only Caddy may reach the application port.
 - Rate limits are held in memory and reset on restart.
-- Updates: run the *Deploy* workflow (see "Automatic deployment" below), or by hand: `git pull`, `docker compose build`, `docker compose up -d`.
+- Updates: run the *Deploy* workflow (see "Automatic deployment" below), or by hand
+  on the server, which builds, backs up the data and checks the site the same way:
+
+  ```sh
+  sudo -u deploy git -C /opt/ssv fetch origin
+  sudo -u deploy ssv-deploy "$(sudo -u deploy git -C /opt/ssv rev-parse origin/main)"
+  ```
+
+  Do not use `git pull`: `ssv-deploy` leaves the checkout on a detached commit, so
+  `git pull` fails there, and it would skip the backup.
 - The production build excludes `/testing`; it remains available in development or
   when explicitly built with `VITE_ENABLE_SHOWCASE=true`.
 
@@ -205,8 +214,11 @@ and private ones get 2,000 minutes a month. One deploy takes about 5–10 minute
    group), gives it `/opt/ssv` and `/opt/ssv-backups`, installs `ssv-deploy` and asks
    for the public key (`ssv_deploy_key.pub`). The key is entered as
    `restrict,command="/usr/local/bin/ssv-deploy" …` in `authorized_keys`, so it
-   can only start a deployment: no shell, no PTY, no forwarding. On an existing
-   server, run the step "9. Deploy user" from the script by hand.
+   can only start a deployment: no shell, no PTY, no forwarding. On a server that
+   already runs the site, run only this part:
+   `sudo bash /opt/ssv/deploy/setup-deploy-user.sh 'ssh-ed25519 AAAA… github-actions-deploy'`.
+   The script is safe to run again; run it after a change to `deploy/deploy.sh`
+   too, because it reinstalls `/usr/local/bin/ssv-deploy` from the checkout.
 3. **Private repository only.** The VPS must be able to `git fetch`. Create a second
    key pair as the `deploy` user, add its public key under *Repository → Settings →
    Deploy keys* (read-only), and switch the remote to SSH:
