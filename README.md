@@ -145,7 +145,7 @@ working-tree changes were preserved.
 - [x] Persistent SQLite storage, session authentication, request validation and tests.
 - [x] Provide a single-server Docker/Caddy deployment with persistent data and SPA routes.
 - [x] GitHub Actions CI on every push and a manual, SSH-based deploy workflow to the VPS (see [DEPLOYMENT.md](docs/DEPLOYMENT.md#automatic-deployment-github-actions)).
-- [ ] Select the actual hosting server/domain and publish after content approval.
+- [ ] Publish on the chosen server (Host Unlimited; domain and email at Webspace-Verkauf) after content approval.
 
 ### Components and layout
 
@@ -223,7 +223,8 @@ approval have been invented.
 - [ ] Approve the final legal/privacy text, hosting information, processing grounds and retention periods.
 - [ ] Assign responsibility for checking the administrator inbox and answering messages; supply the SMTP credentials to enable the contact-form email notification.
 - [ ] Approve the updated privacy wording that the club is notified by email about contact submissions (currently edited, awaiting approval).
-- [ ] Select the server/domain, configure production credentials and backups, and validate HTTPS/direct route access on that host.
+- [ ] Configure production credentials and backups on the Host Unlimited server, and validate HTTPS/direct route access there.
+- [ ] Conclude data processing agreements (AVV, Art. 28 DSGVO) with Host Unlimited (Bieber IT GmbH, server) and Webspace-Verkauf.de ISP e.K. (domain and email). The Datenschutz page does not mention an AVV until one exists.
 - [x] Split the main bundle: content pages load on demand, so the entry chunk dropped from 1,090 kB to 415 kB (139 kB gzipped) and the Vite size warning is gone.
 - [ ] Approve the Datenschutz paragraph "Darstellung (hell/dunkel)" about storing the display-mode choice in the browser's localStorage (draft, awaiting legal approval).
 - [ ] Approve the rewritten "Warum wir den VDB unterstützen" text on the `/position` page (why the VDB matters to the club: proof of need, dealings with authorities, local gunsmiths and dealers; the club is not a VDB member).

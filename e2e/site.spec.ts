@@ -238,3 +238,13 @@ test('links that open a new tab announce it to screen readers',async({page})=>{
         for(const link of await links.all()) await expect(link).toHaveAccessibleName(/\(öffnet in neuem Tab\)$/);
     }
 });
+
+test('the privacy page names the actual hosting and email providers',async({page})=>{
+    await page.goto('/datenschutz');
+    const hosting=page.locator('.mediumBox',{has:page.getByRole('heading',{level:2,name:'Hosting und E-Mail'})});
+    await expect(hosting).toContainText('Bieber IT GmbH (Marke Host-Unlimited.de)');
+    await expect(hosting).toContainText('Webspace-Verkauf.de ISP e.K.');
+    await expect(hosting.getByRole('link',{name:/Datenschutzerklärung von Host-Unlimited/})).toHaveAttribute('href','https://host-unlimited.de/datenschutz');
+    await expect(hosting.getByRole('link',{name:/Datenschutzerklärung von Webspace-Verkauf/})).toHaveAttribute('href','https://www.webspace-verkauf.de/datenschutz/');
+    await expect(page.getByText('Vercel')).toHaveCount(0);
+});
